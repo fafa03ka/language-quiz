@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>法语练习 · 去往地点的介词缩合</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1f2430;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px 130px;
+  }
+
+  header.top {
+    background: linear-gradient(135deg, #3f5bd6, #6b8cff);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(63, 91, 214, 0.25);
+  }
+
+  header.top h1 {
+    font-size: 1.15rem;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+  }
+
+  header.top .sub {
+    font-size: 0.82rem;
+    opacity: 0.92;
+    margin: 0;
+  }
+
+  .goal {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 14px 14px 16px;
+    margin-bottom: 14px;
+    border-left: 4px solid #3f5bd6;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 10px rgba(20, 30, 60, 0.05);
+  }
+
+  .goal p {
+    margin: 0 0 6px;
+  }
+
+  .goal p:last-child {
+    margin-bottom: 0;
+  }
+
+  .goal .goal-title {
+    font-weight: 700;
+    color: #3f5bd6;
+    font-size: 0.92rem;
+  }
+
+  .goal .goal-note {
+    color: #6b7285;
+    font-size: 0.82rem;
+  }
+
+  .goal strong {
+    color: #2b3a8f;
+  }
+
+  .progress-wrap {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(20, 30, 60, 0.05);
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: #5b6478;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: #e3e8f7;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #3f5bd6, #7ba0ff);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(20, 30, 60, 0.06);
+    border: 2px solid transparent;
+    scroll-margin-top: 12px;
+  }
+
+  @keyframes flashPulse {
+    0%, 100% {
+      box-shadow: 0 2px 10px rgba(20, 30, 60, 0.06);
+      border-color: transparent;
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(255, 159, 67, 0.22);
+      border-color: #ff9f43;
+    }
+  }
+
+  .card.flash {
+    animation: flashPulse 0.9s ease-in-out 2;
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .q-num {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3f5bd6;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  .q-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+
+  .q-tag.ok {
+    background: #e9f9f1;
+    color: #15895c;
+  }
+
+  .q-tag.bad {
+    background: #fdeeee;
+    color: #c93b3b;
+  }
+
+  .stem {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 10px 0 12px;
+    color: #1a2035;
+    word-break: break-word;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: #f7f9ff;
+    border: 2px solid #e4e9f7;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #1f2430;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.4;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .option:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .option:active {
+    transform: scale(0.995);
+  }
+
+  .option .letter {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #dde5ff;
+    color: #3350c4;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option .opt-text {
+    flex: 1;
+    word-break: break-word;
+  }
+
+  .option.chosen {
+    border-color: #3f5bd6;
+    background: #eaf0ff;
+  }
+
+  .option.chosen .letter {
+    background: #3f5bd6;
+    color: #ffffff;
+  }
+
+  .option.correct {
+    border-color: #18a06a;
+    background: #e9f9f1;
+  }
+
+  .option.correct .letter {
+    background: #18a06a;
+    color: #ffffff;
+  }
+
+  .option.wrong {
+    border-color: #e05252;
+    background: #fdeeee;
+  }
+
+  .option.wrong .letter {
+    background: #e05252;
+    color: #ffffff;
+  }
+
+  .option[disabled] {
+    cursor: default;
+  }
+
+  .option[disabled]:active {
+    transform: none;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    border-top: 1px dashed #dbe2f2;
+    padding-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .fb-line {
+    margin: 4px 0;
+  }
+
+  .fb-line strong {
+    color: #2b3a8f;
+  }
+
+  .reason {
+    margin-top: 8px;
+    background: #f8faff;
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .reason p {
+    margin: 0 0 6px;
+  }
+
+  .reason .other-title {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #5b6478;
+    font-size: 0.85rem;
+  }
+
+  .reason ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+
+  .reason li {
+    margin-bottom: 6px;
+  }
+
+  .reason li:last-child {
+    margin-bottom: 0;
+  }
+
+  .result-banner {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(63, 91, 214, 0.12);
+    border: 2px solid #e6ecff;
+  }
+
+  .result-banner .score {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #3f5bd6;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+
+  .result-banner .banner-text {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    color: #5b6478;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #e6eaf5;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 10;
+    box-shadow: 0 -2px 14px rgba(20, 30, 60, 0.06);
+  }
+
+  .bottom-bar .inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+  }
+
+  .bottom-bar button {
+    flex: 1 1 0;
+    padding: 14px 10px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bottom-bar button.primary {
+    background: #3f5bd6;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(63, 91, 214, 0.3);
+  }
+
+  .bottom-bar button.primary:active {
+    background: #344fc0;
+  }
+
+  .bottom-bar button.secondary {
+    background: #ffffff;
+    color: #3f5bd6;
+    border: 2px solid #cfd9f8;
+  }
+
+  .bottom-bar button.secondary:active {
+    background: #eef2ff;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 100px;
+    transform: translateX(-50%);
+    background: rgba(31, 36, 48, 0.94);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    max-width: 88%;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 20;
+    line-height: 1.5;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
+
+  /* 阿拉伯语等从右到左的片段单独排版（本练习未使用，保留备用） */
+  [dir="rtl"] {
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <h1>去往地点的介词缩合</h1>
+    <p class="sub">根据地点名词的冠词选择 au 或 à la</p>
+  </header>
+
+  <section class="goal">
+    <p class="goal-title">🎯 学习目标</p>
+    <p>能够根据地点名词的冠词选择正确的缩合形式：<strong>aller au + 阳性单数名词</strong>，<strong>aller à la + 阴性单数名词</strong>。</p>
+    <p class="goal-note">本练习共 5 题，每题 1 分。交卷前可以随时修改选择；交卷后会逐题显示答案与解析。</p>
+  </section>
+
+  <section class="progress-wrap">
+    <div class="progress-top">
+      <span>答题进度</span>
+      <span id="prog-text">已答 0 / 5</span>
+    </div>
+    <div class="progress-bar"><i id="prog-fill"></i></div>
+  </section>
+
+  <main id="quiz"></main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<nav id="bottom-bar" class="bottom-bar"></nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  /* ============ 题库 ============ */
+  var ALL_QUESTIONS = [
+    {
+      id: 1,
+      stem: 'Je vais ___ cinéma avec mes amis.',
+      options: ['à la', 'au', 'à le', 'aux'],
+      answer: 1,
+      notes: [
+        'cinéma 是阳性单数名词，前面用 le，不能用 à la；à la 只用于阴性名词。',
+        'cinéma 是阳性单数名词，冠词是 le，à + le 缩合成 au，所以用 au cinéma。',
+        'à le 不是合法的法语形式，à 和 le 必须缩合成 au。',
+        'aux 是 à + les 的缩合，用于复数名词；cinéma 是单数，不能用 aux。'
+      ]
+    },
+    {
+      id: 2,
+      stem: 'Nous allons ___ piscine tous les mardis.',
+      options: ['au', 'aux', 'à la', "à l'"],
+      answer: 2,
+      notes: [
+        'piscine 是阴性单数名词，不用 au；au 用于阳性单数名词。',
+        'aux 用于复数名词，piscine 是单数，不对。',
+        'piscine 是阴性单数名词，冠词是 la，所以用 à la piscine。',
+        "à l' 用于元音或哑音 h 开头的名词，piscine 以辅音 p 开头，不缩合。"
+      ]
+    },
+    {
+      id: 3,
+      stem: 'Après le déjeuner, il retourne ___ bureau.',
+      options: ['au', 'à la', "à l'", 'aux'],
+      answer: 0,
+      notes: [
+        'bureau 是阳性单数名词，冠词是 le，à + le 缩合成 au，所以用 au bureau。',
+        'bureau 是阳性名词，不用 à la；à la 用于阴性名词。',
+        "bureau 以辅音 b 开头，不用 à l'；à l' 用于元音或哑音 h 开头的名词。",
+        'aux 用于复数名词，bureau 是单数，不对。'
+      ]
+    },
+    {
+      id: 4,
+      stem: 'Le dimanche, nous allons ___ plage avec les enfants.',
+      options: ['au', 'aux', "à l'", 'à la'],
+      answer: 3,
+      notes: [
+        'plage 是阴性单数名词，不用 au；au 用于阳性单数名词。',
+        'aux 用于复数名词，plage 是单数，不对。',
+        "plage 以辅音 p 开头，不用 à l'；à l' 用于元音或哑音 h 开头的名词。",
+        'plage 是阴性单数名词，冠词是 la，所以用 à la plage。'
+      ]
+    },
+    {
+      id: 5,
+      stem: 'Les touristes vont ___ château de Versailles.',
+      options: ['à la', 'au', 'aux', "à l'"],
+      answer: 1,
+      notes: [
+        'château 是阳性单数名词，不用 à la；à la 用于阴性名词。',
+        'château 是阳性单数名词，冠词是 le，à + le 缩合成 au，所以用 au château。',
+        'aux 用于复数名词，château 是单数，不对。',
+        "château 以辅音 ch 开头，不用 à l'；à l' 用于元音或哑音 h 开头的名词。"
+      ]
+    }
+  ];
+
+  /* ============ 状态 ============ */
+  var state = {
+    questions: ALL_QUESTIONS.slice(),
+    answers: {},        // id -> 选项下标
+    submitted: false,
+    round: 1
+  };
+
+  var toastTimer = null;
+
+  /* ============ 工具 ============ */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      t.classList.remove('show');
+    }, 2600);
+  }
+
+  /* ============ 渲染 ============ */
+  function buildCard(q, index) {
+    var selected = state.answers[q.id];
+    var submitted = state.submitted;
+
+    var card = document.createElement('section');
+    card.className = 'card';
+    card.id = 'q' + q.id;
+    card.setAttribute('data-qid', String(q.id));
+
+    var html = '<div class="q-head"><span class="q-num">第 ' + (index + 1) + ' 题</span>';
+
+    if (submitted) {
+      var ok = selected === q.answer;
+      html += '<span class="q-tag ' + (ok ? 'ok' : 'bad') + '">' +
+        (ok ? '✓ 正确' : '✗ 错误') + '</span>';
+    }
+
+    html += '</div>';
+    html += '<p class="stem">' + escapeHtml(q.stem) + '</p>';
+
+    for (var i = 0; i < q.options.length; i++) {
+      var cls = 'option';
+      if (selected === i) cls += ' chosen';
+      if (submitted) {
+        if (i === q.answer) cls += ' correct';
+        else if (selected === i) cls += ' wrong';
+      }
+
+      html += '<button type="button" class="' + cls + '" data-qid="' + q.id +
+        '" data-opt="' + i + '"' + (submitted ? ' disabled' : '') + '>' +
+        '<span class="letter">' + LETTERS[i] + '</span>' +
+        '<span class="opt-text">' + escapeHtml(q.options[i]) + '</span>' +
+        '</button>';
+    }
+
+    if (submitted) {
+      var chosenText = (selected === undefined)
+        ? '未作答'
+        : (LETTERS[selected] + '. ' + escapeHtml(q.options[selected]));
+
+      html += '<div class="feedback">';
+      html += '<p class="fb-line"><strong>你的选择：</strong>' + chosenText + '</p>';
+      html += '<p class="fb-line"><strong>正确答案：</strong>' + LETTERS[q.answer] + '. ' +
+        escapeHtml(q.options[q.answer]) + '</p>';
+      html += '<div class="reason">';
+      html += '<p><strong>正确依据：</strong>' + escapeHtml(q.notes[q.answer]) + '</p>';
+      html += '<p class="other-title">其余选项为什么不合适：</p><ul>';
+      for (var j = 0; j < q.options.length; j++) {
+        if (j === q.answer) continue;
+        html += '<li><strong>' + LETTERS[j] + '. ' + escapeHtml(q.options[j]) + '</strong>：' +
+          escapeHtml(q.notes[j]) + '</li>';
+      }
+      html += '</ul></div></div>';
+    }
+
+    card.innerHTML = html;
+    return card;
+  }
+
+  function renderAll() {
+    var quiz = document.getElementById('quiz');
+    quiz.innerHTML = '';
+
+    if (state.submitted) {
+      var total = state.questions.length;
+      var score = 0;
+      for (var i = 0; i < state.questions.length; i++) {
+        var q = state.questions[i];
+        if (state.answers[q.id] === q.answer) score++;
+      }
+
+      var banner = document.createElement('div');
+      banner.className = 'result-banner';
+      banner.innerHTML =
+        '<div class="score">' + score + ' / ' + total + '</div>' +
+        '<p class="banner-text">' +
+        (score === total
+          ? '全部正确，太棒了！'
+          : '答对 ' + score + ' 题，答错 ' + (total - score) + ' 题，请查看下面的逐题解析。') +
+        '</p>';
+      quiz.appendChild(banner);
+    }
+
+    for (var k = 0; k < state.questions.length; k++) {
+      quiz.appendChild(buildCard(state.questions[k], k));
+    }
+
+    updateProgress();
+    updateButtons();
+  }
+
+  function updateProgress() {
+    var total = state.questions.length;
+    var answered = 0;
+    for (var i = 0; i < state.questions.length; i++) {
+      if (state.answers[state.questions[i].id] !== undefined) answered++;
+    }
+
+    var textEl = document.getElementById('prog-text');
+    var fillEl = document.getElementById('prog-fill');
+
+    if (state.submitted) {
+      textEl.textContent = '本轮共 ' + total + ' 题，已全部作答';
+      fillEl.style.width = '100%';
+    } else {
+      textEl.textContent = '已答 ' + answered + ' / ' + total;
+      fillEl.style.width = (total ? (answered / total * 100) : 0) + '%';
+    }
+  }
+
+  function updateButtons() {
+    var bar = document.getElementById('bottom-bar');
+    var total = state.questions.length;
+    var wrongCount = 0;
+
+    for (var i = 0; i < state.questions.length; i++) {
+      var q = state.questions[i];
+      if (state.answers[q.id] !== q.answer) wrongCount++;
+    }
+
+    if (!state.submitted) {
+      bar.innerHTML = '<div class="inner">' +
+        '<button type="button" class="primary" id="btn-submit">交卷</button>' +
+        '</div>';
+    } else if (wrongCount > 0) {
+      bar.innerHTML = '<div class="inner">' +
+        '<button type="button" class="primary" id="btn-wrong">只练错题（' + wrongCount + ' 题）</button>' +
+        '<button type="button" class="secondary" id="btn-all">全部重做</button>' +
+        '</div>';
+    } else {
+      bar.innerHTML = '<div class="inner">' +
+        '<button type="button" class="secondary" id="btn-all">全部重做</button>' +
+        '</div>';
+    }
+  }
+
+  /* ============ 交互 ============ */
+  function onOptionClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.option') : null;
+    if (!btn || state.submitted) return;
+
+    var qid = Number(btn.getAttribute('data-qid'));
+    var opt = Number(btn.getAttribute('data-opt'));
+    if (isNaN(qid) || isNaN(opt)) return;
+
+    state.answers[qid] = opt;
+    refreshCardSelection(qid);
+    updateProgress();
+  }
+
+  function refreshCardSelection(qid) {
+    var card = document.getElementById('q' + qid);
+    if (!card) return;
+
+    var selected = state.answers[qid];
+    var btns = card.querySelectorAll('.option');
+    for (var i = 0; i < btns.length; i++) {
+      if (i === selected) btns[i].classList.add('chosen');
+      else btns[i].classList.remove('chosen');
+    }
+  }
+
+  function handleSubmit() {
+    var missingNumbers = [];
+    var firstMissing = null;
+
+    for (var i = 0; i < state.questions.length; i++) {
+      var q = state.questions[i];
+      if (state.answers[q.id] === undefined) {
+        missingNumbers.push(i + 1);
+        if (!firstMissing) firstMissing = q;
+      }
+    }
+
+    if (missingNumbers.length > 0) {
+      showToast('还有第 ' + missingNumbers.join('、') + ' 题没有作答，请补全后再交卷。');
+      if (firstMissing) {
+        var el = document.getElementById('q' + firstMissing.id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('flash');
+          setTimeout(function () {
+            el.classList.remove('flash');
+          }, 1800);
+        }
+      }
+      return;
+    }
+
+    state.submitted = true;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startRetryWrong() {
+    var wrong = [];
+    for (var i = 0; i < state.questions.length; i++) {
+      var q = state.questions[i];
+      if (state.answers[q.id] !== q.answer) wrong.push(q);
+    }
+    if (wrong.length === 0) return;
+
+    state.questions = wrong;
+    state.answers = {};
+    state.submitted = false;
+    state.round++;
+
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetAll() {
+    state.questions = ALL_QUESTIONS.slice();
+    state.answers = {};
+    state.submitted = false;
+    state.round++;
+
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function onBarClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+
+    if (btn.id === 'btn-submit') {
+      handleSubmit();
+    } else if (btn.id === 'btn-wrong') {
+      startRetryWrong();
+    } else if (btn.id === 'btn-all') {
+      resetAll();
+    }
+  }
+
+  /* ============ 启动 ============ */
+  document.getElementById('quiz').addEventListener('click', onOptionClick);
+  document.getElementById('bottom-bar').addEventListener('click', onBarClick);
+
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
